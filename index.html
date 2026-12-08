@@ -3,16 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEM Projects Exhibition | Govt. Inter College Nishat Ganj, Lucknow</title>
-<meta name="description" content="Project-based learning exhibition for school students: choose a STEM project, build it, and learn how to join national and international competitions.">
-<meta property="og:title" content="STEM Projects Exhibition">
-<meta property="og:description" content="Build it. Test it. Show it. A PBL guide to national and international STEM and coding competitions.">
+<title>STEM &amp; AI Trainer Exhibition | Govt. Inter College Nishat Ganj, Lucknow</title>
+<meta name="description" content="Project-based learning exhibition for school students: choose a STEM or AI project, build it, share live work updates, and learn how to join national and international competitions.">
+<meta property="og:title" content="STEM &amp; AI Projects Exhibition">
+<meta property="og:description" content="Build it. Test it. Show it. STEM and AI projects with live work updates, and a guide to national and international competitions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  /* Learning video player */
+  .vwrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;overflow:hidden;border-radius:12px;background:#000}
+  .vwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000}
+  .vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111827;cursor:pointer;display:block}
+  .vposter img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .vposter .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;background:#f00;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
+  .vposter .vplay i{border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .vposter:hover .vplay{transform:translate(-50%,-50%) scale(1.08)}
+  .vposter:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+  .vposter .vcap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font:700 14px/1.3 "Atkinson Hyperlegible",sans-serif;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .vlink{margin:8px 0 0;font-size:14px}
+  @media (prefers-reduced-motion:reduce){.vposter .vplay{transition:none}}
+  /* Live work update videos (js/videos.js) */
+  .pv{margin-top:16px;padding-top:12px;border-top:2px solid var(--ink,#111)}
+  .pv-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif}
+  .pv-live{padding:2px 7px;border-radius:4px;background:#d00;color:#fff;font-size:11px;letter-spacing:.04em}
+  .pv-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#111827}
+  .pv-stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000}
+  .pv-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111827;cursor:pointer;display:block}
+  .pv-poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .pv-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:42px;background:#f00;border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .pv-play i{border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .pv-poster:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+  .pv-cap{margin:8px 0 0;font-size:14px;font-weight:700}
+  .pv-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+  .pv-chip{padding:4px 10px;border:2px solid var(--ink,#111);border-radius:999px;background:#fff;color:var(--ink,#111);font-size:13px;cursor:pointer}
+  .pv-chip[aria-pressed="true"]{background:var(--ink,#111);color:#fff}
+  .pv-open{display:inline-block;margin-top:8px;font-size:13px}
+  .pv-empty{margin:0;padding:14px;border:2px dashed var(--ink,#111);border-radius:10px;font-size:14px}
+  .pv-hint{margin:8px 0 0;font:12px monospace;opacity:.7}
+  /* AI Lab */
+  .ai-rules{margin:0;padding-left:1.1rem}
+  .ai-rules li{margin-bottom:.35rem}
+  .ai-tools a{margin:0 .75rem .5rem 0;display:inline-block}
+</style>
+<style>
+  /* Trainer upgrade: competition previews + YouTube teachers */
+  .cpv{position:relative;margin:-4px 0 14px;aspect-ratio:16/10;overflow:hidden;border:2px solid var(--ink,#111);border-radius:10px;background:linear-gradient(135deg,#1e3a8a,#0f172a)}
+  .cpv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .cpv-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#fff;font:700 18px/1.25 "Bricolage Grotesque","Atkinson Hyperlegible",sans-serif}
+  .cpv-tag{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:12px}
+  .comp-contact{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere}
+  .yt-note{max-width:44rem}
+  .yt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 20px;padding:12px 14px;border:2px solid var(--ink,#111);border-radius:10px;background:var(--white,#fff)}
+  .yt-bar .form-check{margin:0}
+  .yt-group{margin:28px 0 12px;font-size:1.25rem}
+  .yt-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#111827}
+  .yt-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .yt-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111827;cursor:pointer;display:block;color:#fff}
+  .yt-poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+  .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:42px;background:#f00;border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .yt-play i{border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .yt-poster:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+  .yt-poster .yt-pl{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:700}
+  .yt-empty{margin:0;padding:18px 14px;border:2px dashed var(--ink,#111);border-radius:10px;font-size:14px;text-align:center;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .yt-meta{margin:8px 0 0;font-size:14px}
+  .yt-meta strong{font-weight:700}
+  .yt-edit{display:grid;gap:6px;margin-top:10px}
+  .yt-edit .btn{padding:.2rem .6rem;font-size:14px}
+  .yt-modal{margin-top:20px;padding-top:14px;border-top:2px solid var(--ink,#111)}
+  .yt-channels{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;padding:0;list-style:none}
+  @media (prefers-reduced-motion:reduce){.yt-play{transition:none}}
+</style>
 </head>
 <body>
 
@@ -32,6 +96,10 @@
               <li><a class="dropdown-item" href="https://www.education.gov.in/" target="_blank" rel="noopener">Ministry of Education</a></li>
               <li><a class="dropdown-item" href="https://aim.gov.in/pdf/ATL-Guidebook.pdf" target="_blank" rel="noopener">ATL Guidebook (PDF)</a></li>
               <li><a class="dropdown-item" href="https://www.indiascienceandtechnology.gov.in/" target="_blank" rel="noopener">India Science &amp; Technology portal</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine (AI)</a></li>
+              <li><a class="dropdown-item" href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a></li>
+              <li><a class="dropdown-item" href="https://machinelearningforkids.co.uk/" target="_blank" rel="noopener">Machine Learning for Kids</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
@@ -41,6 +109,8 @@
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="https://sites.google.com/view/bebrasindia" target="_blank" rel="noopener">Bebras India Challenge (CSpathshala)</a></li>
               <li><a class="dropdown-item" href="https://bebras.cspathshala.org/" target="_blank" rel="noopener">Bebras online challenge login</a></li>
+              <li><a class="dropdown-item" href="mailto:bebrasindia@acmindia.org">Email Bebras India: bebrasindia@acmindia.org</a></li>
+              <li><a class="dropdown-item" href="https://codeavour.org/" target="_blank" rel="noopener">Codeavour (AI, coding &amp; robotics)</a></li>
               <li><a class="dropdown-item" href="https://inspireawards-dst.gov.in/" target="_blank" rel="noopener">INSPIRE Awards – MANAK</a></li>
               <li><a class="dropdown-item" href="http://www.ncsc.co.in/" target="_blank" rel="noopener">National Children's Science Congress (NCSC)</a></li>
               <li><a class="dropdown-item" href="https://dst.gov.in/sites/default/files/Activity-Guidebook-for-NCSC-2026-27_0.pdf" target="_blank" rel="noopener">NCSC Activity Guidebook 2026-27 (PDF)</a></li>
@@ -55,7 +125,8 @@
           <li class="nav-item ms-lg-2"><a class="btn btn-signal btn-sm" href="#share">Share your project</a></li>
         </ul>
       </div>
-    </nav>
+    </div><!-- FIX: closes .container (was missing) -->
+  </nav>
 </header>
 
 <!-- School banner -->
@@ -65,19 +136,21 @@
       <p class="hi">राजकीय इण्टर कॉलेज, निशातगंज, लखनऊ</p>
       <p class="en">Government Inter College Nishat Ganj, Lucknow</p>
     </div>
-    <span class="badge-lab">Robotics Lab · STEM Trainer Section</span>
+    <span class="badge-lab">Robotics Lab · STEM &amp; AI Trainer Section</span>
   </div>
 </div>
 
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top subnav">
   <div class="container">
-    <a class="navbar-brand brand fw-bold" href="#top">STEM Exhibition</a>
+    <a class="navbar-brand brand fw-bold" href="#top">STEM &amp; AI Exhibition</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="#goal">Today's goal</a></li>
         <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ailab">AI Lab</a></li>
+        <li class="nav-item"><a class="nav-link" href="#teachers">YouTube teachers</a></li>
         <li class="nav-item"><a class="nav-link" href="#tracker">My project</a></li>
         <li class="nav-item"><a class="nav-link" href="#showcase">Exhibition day</a></li>
         <li class="nav-item"><a class="nav-link" href="#national">Go national</a></li>
@@ -93,23 +166,73 @@
     <div class="row align-items-center g-5 py-md-4">
       <div class="col-lg-7">
         <h1>Build it.<span>Test it. Show it.</span></h1>
-        <p class="fs-5 mt-4" style="max-width:36rem">Welcome to our class exhibition. You will pick one project, build it in your group, and present it to visitors at the end of the unit.</p>
+        <p class="fs-5 mt-4" style="max-width:36rem">Welcome to our class exhibition. You will pick one STEM or AI project, build it in your group, post short video updates as you work, and present it to visitors at the end of the unit.</p>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a href="#projects" class="btn btn-signal btn-lg">Choose your project</a>
           <a href="#how" class="btn btn-outline-ink btn-lg">See the steps</a>
         </div>
       </div>
       <div class="col-lg-5" id="goal">
+
+        <!-- ============ LEARNING VIDEO (Google Drive) ============
+             1. Upload the video to Google Drive.
+             2. Share > General access > "Anyone with the link" (Viewer).
+             3. Copy the file ID from the link:
+                https://drive.google.com/file/d/THIS_PART_IS_THE_ID/view
+             4. Paste it into DRIVE_FILE_ID below. -->
         <div class="placard">
-          <h2>Today's goal</h2>
-          <p class="mb-2">By the end of this session, you will have:</p>
-          <ul class="ps-3 mb-0">
-            <li>Chosen one project from the gallery</li>
-            <li>Written one question you want to answer</li>
-            <li>Listed the materials you need</li>
-            <li>Finished Step 1 of your build</li>
-          </ul>
+          <h2>Today's Learning Video</h2>
+
+          <div class="vwrap" id="vwrap">
+            <button type="button" class="vposter" id="vposter" aria-label="Play video: Today's Learning Video">
+              <img id="vthumb" alt="">
+              <span class="vplay" aria-hidden="true"><i></i></span>
+              <span class="vcap" id="vcap">Click to play</span>
+            </button>
+          </div>
+
+          <p class="vlink"><a id="vopen" href="#" target="_blank" rel="noopener">Video not loading? Open it in a new tab</a></p>
         </div>
+
+        <script>
+        (function () {
+          var DRIVE_FILE_ID = "YOUR_FILE_ID";   // <-- paste your Google Drive file ID here
+
+          var wrap   = document.getElementById("vwrap");
+          var poster = document.getElementById("vposter");
+          var thumb  = document.getElementById("vthumb");
+          var cap    = document.getElementById("vcap");
+          var open   = document.getElementById("vopen");
+
+          var valid = /^[A-Za-z0-9_-]{20,}$/.test(DRIVE_FILE_ID);
+
+          if (valid) {
+            thumb.src = "https://drive.google.com/thumbnail?id=" + DRIVE_FILE_ID + "&sz=w1280";
+            thumb.onerror = function () { thumb.style.display = "none"; };
+            open.href = "https://drive.google.com/file/d/" + DRIVE_FILE_ID + "/view";
+          } else {
+            thumb.style.display = "none";
+            open.style.display = "none";
+            cap.textContent = "Video coming soon";
+          }
+
+          poster.addEventListener("click", function () {
+            if (!valid) {
+              cap.textContent = "Add your Google Drive file ID in index.html (DRIVE_FILE_ID)";
+              return;
+            }
+            var f = document.createElement("iframe");
+            f.src = "https://drive.google.com/file/d/" + DRIVE_FILE_ID + "/preview";
+            f.title = "Today's Learning Video";
+            f.allow = "autoplay; fullscreen";
+            f.allowFullscreen = true;
+            f.loading = "eager";
+            wrap.appendChild(f);
+            poster.remove();
+          });
+        })();
+        </script>
+
       </div>
     </div>
   </div>
@@ -125,7 +248,7 @@
       <div class="stair s3" role="listitem" data-photo="assets/students/district"><h3>District</h3><p>Best projects meet other schools.</p><div><span class="chip">NCSC</span></div></div>
       <div class="stair s4" role="listitem" data-photo="assets/students/state"><h3>State</h3><p>Top ideas and top scores move up.</p><div><span class="chip">INSPIRE – MANAK</span><span class="chip">NCSC</span><span class="chip code">&lt;/&gt; Bebras</span><span class="chip code">&lt;/&gt; ICO: ZCO</span></div></div>
       <div class="stair s5" role="listitem" data-photo="assets/students/national"><h3>National</h3><p>Students from all over India.</p><div><span class="chip">INSPIRE – MANAK</span><span class="chip">NCSC</span><span class="chip">ATL Marathon</span><span class="chip code">&lt;/&gt; Bebras India</span><span class="chip code">&lt;/&gt; ICO: INOI</span></div></div>
-      <div class="stair s6" role="listitem" data-photo="assets/students/international"><h3>International</h3><p>Represent India in the world.</p><div><span class="chip code">&lt;/&gt; IOI</span><span class="chip code">&lt;/&gt; IOAI</span><span class="chip code">&lt;/&gt; Bebras (80+ countries)</span></div></div>
+      <div class="stair s6" role="listitem" data-photo="assets/students/international"><h3>International</h3><p>Represent India in the world.</p><div><span class="chip code">&lt;/&gt; IOI</span><span class="chip code">&lt;/&gt; IOAI</span><span class="chip code">&lt;/&gt; Codeavour</span><span class="chip code">&lt;/&gt; Bebras (80+ countries)</span></div></div>
     </div>
   </div>
 </section>
@@ -145,7 +268,7 @@
 <section id="projects" style="background:var(--white);border-block:3px solid var(--ink)">
   <div class="container">
     <h2 class="section-title">Project gallery</h2>
-    <p class="mb-4">Pick one. Press "View project" to see materials, steps, and what a good result looks like.</p>
+    <p class="mb-4">Pick one. Press "View project" to see materials, steps, what a good result looks like, and the live work updates from the trainer.</p>
     <div class="d-flex flex-wrap gap-2 mb-4" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="row g-4" id="grid"></div>
   </div>
@@ -183,42 +306,159 @@
   </div>
 </section>
 
+<section id="ailab" style="background:var(--paper);border-top:3px solid var(--ink)">
+  <div class="container">
+    <h2 class="section-title mb-2">AI Lab: learn AI by building it</h2>
+    <p class="mb-4" style="max-width:42rem">You do not need to code to start. These projects use free tools that run in a web browser. Each card has a space for the trainer's live work updates, so you can see how the project grows.</p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>Waste Sorter AI</h3>
+        <p class="facts">Teachable Machine · Image model · Beginner</p>
+        <ul><li>Train a model to tell plastic, paper and metal apart</li><li>Test it with 10 new items and record every result</li><li>Improve it by adding better photos</li></ul>
+        <div data-pv="ai-waste-sorter"></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>Voice Commands</h3>
+        <p class="facts">Teachable Machine · Sound model · Beginner</p>
+        <ul><li>Teach the computer 4 spoken words, for example "chalo" and "ruko"</li><li>Add a background-noise class so it ignores the classroom</li><li>Compare results from different speakers</li></ul>
+        <div data-pv="ai-voice-commands"></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>School FAQ Chatbot</h3>
+        <p class="facts">Scratch + Machine Learning for Kids · Intermediate</p>
+        <ul><li>Teach a text model to answer questions about school timings and rules</li><li>Build the chat screen in Scratch</li><li>Test with 10 questions it has never seen</li></ul>
+        <div data-pv="ai-school-chatbot"></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>Pose-Controlled Game</h3>
+        <p class="facts">Teachable Machine · Pose model · Intermediate</p>
+        <ul><li>Train 3 body poses: left, right, jump</li><li>Use them to control a simple game</li><li>Measure how often it gets the pose right</li></ul>
+        <div data-pv="ai-pose-game"></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>AI Smart Dustbin</h3>
+        <p class="facts">Robotics Lab kit + camera model · Advanced</p>
+        <ul><li>An ultrasonic sensor opens the lid when someone comes close</li><li>A camera model names the type of waste</li><li>Needs a teacher or trainer to help with wiring</li></ul>
+        <div data-pv="ai-smart-dustbin"></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp">
+        <h3>Is the AI Fair?</h3>
+        <p class="facts">No computer needed · Beginner</p>
+        <ul><li>Train a model on a one-sided set of examples and see what goes wrong</li><li>Fix it by adding more kinds of examples</li><li>Write one rule for using AI fairly</li></ul>
+        <div data-pv="ai-is-it-fair"></div>
+      </div></div>
+    </div>
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6"><div class="placard">
+        <h3 class="fs-4">Rules for using AI in our lab</h3>
+        <ol class="ai-rules mb-0">
+          <li>Take photos or record voices of classmates only with their permission and your teacher's permission.</li>
+          <li>Never type your name, phone number, address or school ID into an AI tool.</li>
+          <li>Check every AI answer with a book or your teacher before you believe it.</li>
+          <li>Say clearly which parts of your project the AI helped with.</li>
+        </ol>
+      </div></div>
+      <div class="col-lg-6"><div class="placard">
+        <h3 class="fs-4">Free tools to start</h3>
+        <p class="ai-tools mb-2">
+          <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a>
+          <a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a>
+          <a href="https://machinelearningforkids.co.uk/" target="_blank" rel="noopener">Machine Learning for Kids</a>
+          <a href="https://www.elementsofai.com/" target="_blank" rel="noopener">Elements of AI</a>
+        </p>
+        <p class="mb-0 facts">Ready for a contest? See the Olympiad in AI steps in <a href="#guide">How to join</a>.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="teachers" style="background:var(--white);border-top:3px solid var(--ink)">
+  <div class="container">
+    <h2 class="section-title mb-2">Learn from YouTube teachers</h2>
+    <p class="yt-note mb-3">Good teachers on YouTube can show you a skill step by step. Every project has a video frame. Your trainer picks the video, so you watch trusted lessons and not random ones.</p>
+    <div class="row g-4 mb-3">
+      <div class="col-lg-6"><div class="placard">
+        <h3 class="fs-4">How to choose a good YouTube teacher</h3>
+        <ol class="ai-rules mb-0">
+          <li>They explain the idea first, then show the steps slowly.</li>
+          <li>They test their project and show the results, even when it fails.</li>
+          <li>They name their sources and say what is not certain.</li>
+          <li>They do not push you to buy things or share personal details.</li>
+          <li>Check with your trainer before you follow a new channel.</li>
+        </ol>
+      </div></div>
+      <div class="col-lg-6"><div class="placard">
+        <h3 class="fs-4">Channels to explore</h3>
+        <ul class="yt-channels">
+          <li><a href="https://www.youtube.com/@theSTEMpedia" target="_blank" rel="noopener">STEMpedia (PictoBlox, Codeavour)</a></li>
+          <li><a href="https://www.youtube.com/@AutodeskTinkercad" target="_blank" rel="noopener">Autodesk Tinkercad</a></li>
+          <li><a href="https://www.youtube.com/@khanacademy" target="_blank" rel="noopener">Khan Academy</a></li>
+          <li><a href="https://www.youtube.com/@crashcourse" target="_blank" rel="noopener">CrashCourse</a></li>
+          <li><a href="https://www.youtube.com/@veritasium" target="_blank" rel="noopener">Veritasium</a></li>
+        </ul>
+        <p class="mb-0 mt-2 facts">Watch on a school device with your teacher's permission. Never post your name, school or phone number in comments.</p>
+      </div></div>
+    </div>
+
+    <div class="yt-bar" id="ytBar">
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ytTrainer"><label class="form-check-label fw-bold" for="ytTrainer">Trainer mode</label></div>
+      <span class="facts">Turn on, then paste a YouTube link into any frame. It is saved in this browser.</span>
+      <button class="btn btn-outline-ink btn-sm" id="ytCopy" type="button">Copy my video list</button>
+      <span class="facts" id="ytMsg" role="status"></span>
+    </div>
+    <div id="ytGrid"></div>
+  </div>
+</section>
+
 <section id="national" style="background:var(--paper);border-top:3px solid var(--ink)">
   <div class="container">
     <h2 class="section-title mb-2">Take your project to national level</h2>
     <p class="mb-4" style="max-width:42rem">A good classroom project can go further. These are official national programmes for school students. Always check each website for this year's dates and rules before you apply.</p>
     <div class="row g-4">
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="bebras" data-preview="https://sites.google.com/view/bebrasindia">
         <h3>Bebras India Challenge</h3>
         <p class="facts">ACM India's CSpathshala</p>
         <ul><li>Computational thinking puzzles. No programming needed</li><li>Students aged 8 to 18, online, in many Indian languages including Hindi</li><li>Your school registers through a teacher coordinator</li></ul>
+        <p class="comp-contact"><strong>Questions?</strong> Email <a href="mailto:bebrasindia@acmindia.org">bebrasindia@acmindia.org</a></p>
         <a class="btn btn-signal" href="#guide" data-guide="bebras">See the steps</a>
       </div></div>
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="manak" data-preview="https://inspireawards-dst.gov.in/">
         <h3>INSPIRE Awards – MANAK</h3>
         <p class="facts">Department of Science and Technology</p>
         <ul><li>Classes 6 to 10, age 10 to 15</li><li>Your school registers, then the Principal or an authorised official nominates up to 5 original ideas online</li><li>Selected ideas move to district, state and national exhibitions</li></ul>
         <a class="btn btn-signal" href="https://inspireawards-dst.gov.in/" target="_blank" rel="noopener">Open MANAK portal</a>
       </div></div>
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="ncsc" data-preview="http://www.ncsc.co.in/">
         <h3>National Children's Science Congress</h3>
         <p class="facts">NCSTC, Department of Science and Technology</p>
         <ul><li>Age 10 to 17</li><li>One yearly theme. Students study a local problem using scientific methods</li><li>School, district, state, then national level</li></ul>
         <a class="btn btn-signal" href="http://www.ncsc.co.in/" target="_blank" rel="noopener">Open NCSC website</a>
       </div></div>
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="atl-marathon" data-preview="https://aim.gov.in/atl.php">
         <h3>ATL Marathon</h3>
         <p class="facts">Atal Innovation Mission, NITI Aayog</p>
         <ul><li>Innovation challenge for school students, grades 6 to 12</li><li>Build a working prototype of your solution</li><li>Check the AIM site for who can apply</li></ul>
         <a class="btn btn-signal" href="https://aim.gov.in/atl.php" target="_blank" rel="noopener">Open AIM website</a>
       </div></div>
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="ico" data-preview="https://www.iarcs.org.in/inoi/">
         <h3>Indian Computing Olympiad</h3>
         <p class="facts">IARCS · coding and problem solving</p>
         <ul><li>School students up to Class 12, any board</li><li>Stages: ZCO or ZIO, then INOI, then a training camp</li><li>It is the route to the International Olympiad in Informatics (IOI)</li></ul>
         <a class="btn btn-signal" href="#guide" data-guide="coding">See the steps</a>
       </div></div>
-      <div class="col-md-6 col-lg-4"><div class="comp">
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="codeavour" data-preview="https://codeavour.org/">
+        <h3>Codeavour</h3>
+        <p class="facts">STEMpedia · AI, coding and robotics · international</p>
+        <ul><li>Ages 7 to 18, with age-based categories for AI, coding and robotics projects</li><li>Learn on PictoBlox, a free block and Python coding tool with AI features</li><li>Top projects reach the international finale. Fees may apply, so read the rules first</li></ul>
+        <div class="d-flex flex-wrap gap-2"><a class="btn btn-signal" href="https://codeavour.org/" target="_blank" rel="noopener">Open Codeavour</a><a class="btn btn-outline-ink" href="#guide" data-guide="codeavour">See the steps</a></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="ioai" data-preview="https://india.acm.org/education/ai-olympiad-faq">
+        <h3>International Olympiad in AI (IOAI)</h3>
+        <p class="facts">ACM India · artificial intelligence</p>
+        <ul><li>Students register one by one, with guidance from teachers</li><li>Only Indian citizens can go on to represent India</li><li>Read the FAQ before you start</li></ul>
+        <a class="btn btn-signal" href="https://india.acm.org/education/ai-olympiad-faq" target="_blank" rel="noopener">Open IOAI FAQ</a>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="comp" data-pid="nif" data-preview="https://www.nif.org.in/submitidea">
         <h3>NIF: submit an idea</h3>
         <p class="facts">National Innovation Foundation</p>
         <ul><li>Share a new idea or a local innovation</li><li>NIF also runs the shortlisting for INSPIRE – MANAK</li></ul>
@@ -239,13 +479,14 @@
       <li class="nav-item" role="presentation"><button class="btn btn-outline-ink" data-bs-toggle="pill" data-bs-target="#g-ncsc" type="button" role="tab">NCSC</button></li>
       <li class="nav-item" role="presentation"><button class="btn btn-outline-ink" data-bs-toggle="pill" data-bs-target="#g-coding" type="button" role="tab">Coding: ICO and IOAI</button></li>
       <li class="nav-item" role="presentation"><button class="btn btn-outline-ink" data-bs-toggle="pill" data-bs-target="#g-atl" type="button" role="tab">ATL Marathon</button></li>
+      <li class="nav-item" role="presentation"><button class="btn btn-outline-ink" data-bs-toggle="pill" data-bs-target="#g-codeavour" type="button" role="tab">Codeavour</button></li>
     </ul>
     <div class="tab-content">
 
       <div class="tab-pane fade show active" id="g-bebras" role="tabpanel">
         <div class="placard">
           <h3 class="fs-4">Bebras India Computational Thinking Challenge</h3>
-          <p class="facts mb-3">Who: students aged 8 to 18 · Cost: reported as free · Mode: online, on a computer or phone · No coding knowledge needed</p>
+          <p class="facts mb-3">Who: students aged 8 to 18 · Cost: reported as free · Mode: online, on a computer or phone · No coding knowledge needed · Contact: <a href="mailto:bebrasindia@acmindia.org">bebrasindia@acmindia.org</a></p>
           <h4 class="fs-6">Teacher steps</h4>
           <ol>
             <li>Ask your Principal for permission to join.</li>
@@ -316,6 +557,22 @@
         </div>
       </div>
 
+      <div class="tab-pane fade" id="g-codeavour" role="tabpanel">
+        <div class="placard">
+          <h3 class="fs-4">Codeavour</h3>
+          <p class="facts mb-3">Who: students aged 7 to 18 · Run by STEMpedia · AI, coding and robotics projects · Fees and dates change every year</p>
+          <ol>
+            <li>Open <a href="https://codeavour.org/" target="_blank" rel="noopener">codeavour.org</a> and read the categories, age groups, rules, fees and dates for this edition.</li>
+            <li>Pick the category that fits your project. For example, Waste Sorter AI fits an AI project.</li>
+            <li>Learn the tool. Download PictoBlox (free) and practise block coding, then try its AI extensions.</li>
+            <li>Build and test your project. Record the problem, your method, the test results and a short demo.</li>
+            <li>Ask your Principal and your parents for permission. A teacher helps with registration and uploads.</li>
+            <li>Submit before the deadline. Top projects move up to the national and international rounds.</li>
+          </ol>
+          <p class="mb-0 facts">The 7.0 international finale was held in Jakarta, Indonesia in May 2026. Confirm the plan for the current edition on the <a href="https://codeavour.org/" target="_blank" rel="noopener">official website</a>.</p>
+        </div>
+      </div>
+
       <div class="tab-pane fade" id="g-atl" role="tabpanel">
         <div class="placard">
           <h3 class="fs-4">ATL Marathon</h3>
@@ -375,8 +632,8 @@
       <div class="col-lg-5">
         <div class="placard">
           <h2>Robotics Lab</h2>
-          <p class="mb-1"><strong>Lab Incharge and STEM Trainer:</strong> Rizwan Ali</p>
-          <p class="mb-0">American India Foundation Trust, Digital Equalizer Program. This page is for school students working on STEM projects.</p>
+          <p class="mb-1"><strong>Lab Incharge and STEM &amp; AI Trainer:</strong> Rizwan Ali</p>
+          <p class="mb-0">American India Foundation Trust, Digital Equalizer Program. This page is for school students working on STEM and AI projects.</p>
         </div>
       </div>
     </div>
@@ -384,7 +641,7 @@
 </section>
 
 <footer class="py-4 text-center" style="background:var(--ink);color:#dfe6f5">
-  <div class="container">Prepared by Rizwan Ali, STEM Trainer · American India Foundation Trust · Govt. Inter College Nishat Ganj, Lucknow</div>
+  <div class="container">Prepared by Rizwan Ali, STEM &amp; AI Trainer · American India Foundation Trust · Govt. Inter College Nishat Ganj, Lucknow</div>
 </footer>
 
 <!-- Project detail modal -->
@@ -403,5 +660,192 @@
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
 <script src="js/app.js"></script>
+<script src="js/videos.js"></script>
+<script>
+/* ===== Trainer upgrade: competition previews + YouTube teacher frames ===== */
+(function () {
+  "use strict";
+
+  /* ---- 1. Preview images on competition cards ---- */
+  function shot(url) { return "https://s0.wp.com/mshots/v1/" + encodeURIComponent(url) + "?w=800&h=500"; }
+  document.querySelectorAll("#national .comp[data-preview]").forEach(function (card) {
+    var pid = card.getAttribute("data-pid"), url = card.getAttribute("data-preview");
+    var name = (card.querySelector("h3") || {}).textContent || "";
+    var box = document.createElement("div"); box.className = "cpv";
+    var fb = document.createElement("div"); fb.className = "cpv-fb"; fb.textContent = name;
+    var img = document.createElement("img");
+    img.alt = "Preview of the " + name + " website"; img.loading = "lazy";
+    var step = 0;
+    img.onerror = function () {
+      step++;
+      if (step === 1) { img.src = shot(url); }        /* 2nd try: live screenshot of the official site */
+      else { img.remove(); }                           /* last: coloured card with the name */
+    };
+    img.src = "assets/previews/" + pid + ".jpg";       /* 1st try: your own image, if you added one */
+    var tag = document.createElement("span"); tag.className = "cpv-tag"; tag.textContent = "Official website preview";
+    box.appendChild(fb); box.appendChild(img); box.appendChild(tag);
+    card.insertBefore(box, card.firstChild);
+  });
+
+  /* ---- 2. YouTube teacher frames ---- */
+  /* PERMANENT VIDEOS: paste links here so every visitor sees them.
+     Key = project name in lower case with dashes. Example:
+     "waste-sorter-ai": { url: "https://youtu.be/XXXXXXXXXXX", teacher: "Channel name" }
+     Tip: turn on Trainer mode and press "Copy my video list" to get this text. */
+  var SEED = {
+  };
+
+  var STORE = "stem_yt_v1";
+  function slug(s) { return String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} }
+  var mine = load();
+  function entry(key) {
+    var a = SEED[key] || {}, b = mine[key] || {};
+    return { url: b.url !== undefined ? b.url : (a.url || ""), teacher: b.teacher !== undefined ? b.teacher : (a.teacher || "") };
+  }
+  function parse(u) {
+    u = (u || "").trim(); if (!u) return null;
+    if (/^[\w-]{11}$/.test(u)) return { v: u };
+    try {
+      var x = new URL(u), h = x.hostname.replace(/^www\./, ""), m;
+      if (h === "youtu.be") { m = x.pathname.slice(1).match(/^[\w-]{11}/); if (m) return { v: m[0] }; }
+      if (/(^|\.)youtube(-nocookie)?\.com$/.test(h)) {
+        var v = x.searchParams.get("v"); if (v && /^[\w-]{11}$/.test(v)) return { v: v };
+        m = x.pathname.match(/^\/(embed|shorts|live)\/([\w-]{11})/); if (m) return { v: m[2] };
+        var l = x.searchParams.get("list"); if (l) return { list: l };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function ytSearch(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
+
+  var trainer = false, hosts = [];
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+  function render(host, item) {
+    host.textContent = "";
+    var e = entry(item.key), p = parse(e.url);
+    if (p) {
+      var stage = el("div", "yt-stage"), btn = el("button", "yt-poster");
+      btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + item.title);
+      if (p.v) { var im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.src = "https://i.ytimg.com/vi/" + p.v + "/hqdefault.jpg"; btn.appendChild(im); }
+      else { btn.appendChild(el("span", "yt-pl", "YouTube playlist")); }
+      var pl = el("span", "yt-play"); pl.setAttribute("aria-hidden", "true"); pl.appendChild(document.createElement("i")); btn.appendChild(pl);
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = p.v ? "https://www.youtube-nocookie.com/embed/" + p.v + "?autoplay=1&rel=0&modestbranding=1"
+                    : "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(p.list) + "&rel=0";
+        f.title = "YouTube lesson: " + item.title;
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen";
+        f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+        stage.appendChild(f); btn.remove();
+      });
+      stage.appendChild(btn); host.appendChild(stage);
+      var meta = el("p", "yt-meta");
+      if (e.teacher) { var s = el("strong", "", "Teacher: "); meta.appendChild(s); meta.appendChild(document.createTextNode(e.teacher + " · ")); }
+      var open = el("a", "", "Open on YouTube"); open.target = "_blank"; open.rel = "noopener";
+      open.href = p.v ? "https://www.youtube.com/watch?v=" + p.v : "https://www.youtube.com/playlist?list=" + encodeURIComponent(p.list);
+      meta.appendChild(open); host.appendChild(meta);
+    } else {
+      var box = el("div", "yt-empty");
+      box.appendChild(el("span", "", "No lesson video chosen yet."));
+      var a = el("a", "", "Search YouTube for this topic"); a.target = "_blank"; a.rel = "noopener"; a.href = ytSearch(item.q);
+      box.appendChild(a); host.appendChild(box);
+    }
+    if (trainer) {
+      var form = el("div", "yt-edit");
+      var u = el("input", "form-control form-control-sm"); u.placeholder = "Paste YouTube link"; u.value = e.url; u.setAttribute("aria-label", "YouTube link for " + item.title);
+      var t = el("input", "form-control form-control-sm"); t.placeholder = "Teacher or channel name"; t.value = e.teacher; t.setAttribute("aria-label", "Teacher name for " + item.title);
+      var row = el("div", "d-flex gap-2");
+      var ok = el("button", "btn btn-signal", "Save"), clr = el("button", "btn btn-outline-ink", "Clear");
+      ok.type = clr.type = "button";
+      var msg = el("span", "facts align-self-center");
+      ok.addEventListener("click", function () {
+        if (u.value.trim() && !parse(u.value)) { msg.textContent = "That is not a YouTube link."; return; }
+        mine[item.key] = { url: u.value.trim(), teacher: t.value.trim() }; save(mine); refresh();
+      });
+      clr.addEventListener("click", function () { mine[item.key] = { url: "", teacher: "" }; save(mine); refresh(); });
+      row.appendChild(ok); row.appendChild(clr); row.appendChild(msg);
+      form.appendChild(u); form.appendChild(t); form.appendChild(row); host.appendChild(form);
+    }
+  }
+  function reg(host, item) { hosts.push({ host: host, item: item }); render(host, item); }
+  function refresh() {
+    hosts = hosts.filter(function (h) { return document.body.contains(h.host); });
+    hosts.forEach(function (h) { render(h.host, h.item); });
+  }
+
+  /* ---- item list: AI Lab + competitions + any project found in js/data.js ---- */
+  var GROUPS = [
+    { name: "AI Lab", items: [
+      ["Waste Sorter AI", "Teachable Machine image classification project for students"],
+      ["Voice Commands", "Teachable Machine sound project tutorial"],
+      ["School FAQ Chatbot", "Machine Learning for Kids chatbot Scratch tutorial"],
+      ["Pose-Controlled Game", "Teachable Machine pose project game tutorial"],
+      ["AI Smart Dustbin", "smart dustbin ultrasonic sensor Arduino project"],
+      ["Is the AI Fair?", "AI bias explained for kids"] ] },
+    { name: "Competitions", items: [
+      ["Codeavour", "Codeavour PictoBlox project tutorial"],
+      ["Bebras India Challenge", "Bebras computational thinking tasks for students"],
+      ["INSPIRE Awards – MANAK", "INSPIRE MANAK idea how to apply school"],
+      ["National Children's Science Congress", "National Children's Science Congress project guide"],
+      ["ATL Marathon", "ATL Marathon prototype student project"],
+      ["Indian Computing Olympiad", "ZCO INOI preparation for school students"],
+      ["International Olympiad in AI (IOAI)", "International Olympiad in AI preparation students"] ] },
+    { name: "Project gallery", items: [] }
+  ];
+  function findProjects() {
+    var c = [];
+    try { if (typeof PROJECTS !== "undefined") c = PROJECTS; } catch (e) {}
+    try { if (!c.length && typeof projects !== "undefined") c = projects; } catch (e) {}
+    try { if (!c.length && window.STEM_DATA && window.STEM_DATA.projects) c = window.STEM_DATA.projects; } catch (e) {}
+    return Array.isArray(c) ? c : [];
+  }
+  findProjects().forEach(function (p) {
+    if (p && p.title) GROUPS[2].items.push([p.title, p.title + " " + (p.field || "STEM") + " project tutorial for students"]);
+  });
+
+  var ITEMS = {}, grid = document.getElementById("ytGrid");
+  GROUPS.forEach(function (g) {
+    if (!g.items.length) return;
+    grid.appendChild(el("h3", "yt-group", g.name));
+    var row = el("div", "row g-4"); grid.appendChild(row);
+    g.items.forEach(function (it) {
+      var item = { key: slug(it[0]), title: it[0], q: it[1] }; ITEMS[item.key] = item;
+      var col = el("div", "col-md-6 col-lg-4"), card = el("div", "comp");
+      card.appendChild(el("h4", "fs-5", item.title));
+      var host = el("div"); card.appendChild(host); col.appendChild(card); row.appendChild(col);
+      reg(host, item);
+    });
+  });
+
+  /* ---- trainer controls ---- */
+  var sw = document.getElementById("ytTrainer"), msg = document.getElementById("ytMsg");
+  sw.addEventListener("change", function () { trainer = sw.checked; refresh(); });
+  document.getElementById("ytCopy").addEventListener("click", function () {
+    var out = {}; Object.keys(ITEMS).concat(Object.keys(mine)).forEach(function (k) { var e = entry(k); if (e.url) out[k] = e; });
+    var text = JSON.stringify(out, null, 2);
+    function done(ok) { msg.textContent = ok ? "Copied. Paste it inside SEED in index.html to share it with everyone." : "Could not copy. Select and copy this: " + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  /* ---- 3. A YouTube frame inside every project pop-up ---- */
+  var modal = document.getElementById("projectModal");
+  if (modal) {
+    modal.addEventListener("shown.bs.modal", function () {
+      var body = document.getElementById("pmBody"), t = (document.getElementById("pmTitle") || {}).textContent || "";
+      if (!body || !t) return;
+      var old = body.querySelector(".yt-modal"); if (old) old.remove();
+      var key = slug(t), item = ITEMS[key] || { key: key, title: t, q: t + " project tutorial for students" };
+      var box = el("div", "yt-modal");
+      box.appendChild(el("h4", "fs-5 mb-2", "Watch and learn: YouTube teachers"));
+      var host = el("div"); box.appendChild(host); body.appendChild(box);
+      reg(host, item);
+    });
+  }
+})();
+</script>
 </body>
 </html>
